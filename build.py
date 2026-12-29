@@ -46,7 +46,8 @@ CSS = (CONV_RULE +
 TABS = '<div class="tabs" id="tabs" role="tablist"></div>'
 
 # Page field -> key of the expression map in the export.
-FOUR_POINT = {'beta': 'beta', 'beta_z': 'beta_z', 'Z': 'Z_lambda', 'mass': 'mass_terms'}
+FOUR_POINT = {'beta': 'beta', 'beta_z': 'beta_z', 'Z': 'Z_lambda', 'mass': 'mass_terms',
+              'cubic': 'cubic_terms'}
 TWO_POINT = {'u': 'Zphi_minus_half', 'gamma': 'gamma_phi', 'gammaOn': 'gamma_phi_On'}
 META = ('id', 'L', 'kind', 'num', 'seq', 'edges', 'ext', 'stab',
         'orbit', 'aut', 'prim', 'On', 'tensor', 'graph', 'onepi', 'vr', 'fac', 'sym',
@@ -54,7 +55,8 @@ META = ('id', 'L', 'kind', 'num', 'seq', 'edges', 'ext', 'stab',
 
 NOTE = (
     'Tensorial MS renormalisation of the multiscalar phi^4 beta function, '
-    'anomalous dimension and mass anomalous dimension, per structure, at 1 to 7 loops, with the antisymmetric '
+    'anomalous dimension, mass anomalous dimension and anomalous dimensions of the cubic operators, '
+    'per structure, at 1 to 7 loops, with the antisymmetric '
     'upsilon of the gradient-flow vector field at 5 to 7 loops.  Every value is in '
     'minimal subtraction (MS-bar).  beta, Z_lambda, '
     'gamma_phi and Zphi_minus_half are all in the O-normalisation: coefficients '
@@ -109,6 +111,16 @@ NOTE = (
     'over the orbit.  On is the O(n) value of one term for m2_ab proportional to delta_ab, '
     'and On_traceless that for a symmetric traceless m2_ab.  A term at L loops contributes '
     'coefficient*orbit*On/3^L.  '
+    'cubic_terms holds in the same way the terms of gamma_h, the anomalous dimensions of the operators '
+    'phi_i phi_j phi_k.  A coupling h_ijk phi_i phi_j phi_k/3! with h_0 = mu^(epsilon/2) (h + poles) runs with '
+    'mu dh_ijk/dmu = -(epsilon/2) h_ijk + (gamma_h)_ijk,lmn h_lmn.  One leg of a structure goes, and its '
+    'vertex becomes h_abc.  A leg that carries a self-energy gives no term.  vertex is the vertex that '
+    'becomes h, and ext the three external vertices that stay, leg i first.  In tensor, H is h.  orbit is the '
+    'number of distinct tensors under permutations of i, j and k, and the coefficient multiplies the sum over '
+    'the orbit.  On_traceless is the O(n) value of one term for a symmetric traceless h_abc.  At a fixed point '
+    'the operators have the dimensions 3*(1 - epsilon/2) + eigenvalues of gamma_h.  The operators '
+    'lambda_ijkl phi_j phi_k phi_l are redundant by the equation of motion, so gamma_h gives them the dimension '
+    'd - Delta_phi, not Delta_phi + 2.  '
     'upsilon is given for the 163 asymmetric 1PI propagator structures at five to '
     'seven loops.  It is the coefficient of the structure in the antisymmetric '
     'upsilon_ij of the gradient-flow vector field, B_ijkl = beta_ijkl - '
@@ -125,8 +137,8 @@ NOTE = (
     'the end a and leaving at the marked vertex v.  upsilon is half the sum over '
     'v of z^[1]_1v - z^[1]_tv, with t the end of leg i.')
 
-MASS_CREDIT = ('The terms of the mass anomalous dimension were derived from beta by the dummy-field method '
-               'and checked by Claude Opus 5.6.')
+TERMS_CREDIT = ('The terms of the mass anomalous dimension and of the cubic operators were derived from beta '
+                'by the dummy-field method and checked by Claude Opus 5.6.')
 
 # The page's record of upsilon -> the keys of the export.
 UPSILON = {'value': 'upsilon', 'value_z': 'upsilon_z'}
@@ -141,6 +153,21 @@ def extract_data(html):
     if not m:
         raise SystemExit('no inlined data block found; update build.py')
     return json.loads(m.group(1))
+
+
+def cubic_terms(e):
+    """The terms of a structure in gamma_h.  The page holds each as [leg, orbit, O(n) value] and derives the
+    rest from the structure: the leg goes, and its vertex becomes h."""
+    terms = []
+    for leg, orbit, on in e['cubic']:
+        gone, letter = e['ext'][leg], 'ijkl'[leg]
+        factors = [f.replace('L', 'H').replace(letter, '') if letter in f else f for f in e['tensor'].split()]
+        terms.append({
+            'vertex': next(a if b == gone else b for a, b in e['edges'] if gone in (a, b)),
+            'ext': [x for x in e['ext'] if x != gone],
+            'tensor': ' '.join(factors).translate(str.maketrans('ijkl'.replace(letter, ''), 'ijk')),
+            'orbit': orbit, 'On_traceless': on})
+    return terms
 
 
 def export(data, out):
@@ -161,7 +188,7 @@ def export(data, out):
                 'Structures and their beta and gamma coefficients extracted from '
                 'HyperlogProcedures and recomputed by tensorial minimal subtraction '
                 'with Claude Fable 5.1.  All values are in minimal subtraction (MS-bar).',
-            'mass_terms': MASS_CREDIT,
+            'mass_and_cubic_terms': TERMS_CREDIT,
             'upsilon_calculation': UPSILON_CREDIT,
             'licence': 'CC BY 4.0',
         },
@@ -172,6 +199,7 @@ def export(data, out):
             'two_point': sum(1 for e in data if e['kind'] == '2'),
             'by_loop': {str(k): by_loop[k] for k in sorted(by_loop)},
             'mass_terms': sum(len(e.get('mass', ())) for e in data),
+            'cubic_terms': sum(len(e.get('cubic', ())) for e in data),
             'upsilon': sum(1 for e in data if 'ups' in e),
         },
         'structures': [{k: e[k] for k in META if k in e} for e in data],
@@ -182,9 +210,12 @@ def export(data, out):
         doc[name] = {str(e['id']): e['ups'][src] for e in data if 'ups' in e}
     doc['upsilon_poles'] = {str(e['id']): {k: e['ups'][k] for k in UPSILON_POLES}
                             for e in data if 'ups' in e}
+    doc['cubic_terms'] = {}         # filled in below with one structure per line: indenting them would double their size
+    text = json.dumps(doc, indent=1)
+    cubic = ',\n'.join(f'  "{e["id"]}": ' + json.dumps(cubic_terms(e), separators=(',', ':')) for e in data if 'cubic' in e)
+    text = text.replace(' "cubic_terms": {}', ' "cubic_terms": {\n' + cubic + '\n }', 1)
     with open(out, 'w') as fh:
-        json.dump(doc, fh, indent=1)
-    return doc
+        fh.write(text)
 
 
 GRAD_NOTE = (
@@ -267,7 +298,7 @@ def credit(n_structures, mb):
         "O. Schnetz's <a href=\"https://github.com/oliverschnetz/HyperlogProcedures\">"
         'HyperlogProcedures</a> 0.8; the structures and their β and γ coefficients '
         'were extracted and recomputed by tensorial minimal subtraction (MS-bar) with '
-        'Claude Fable 5.1. The terms of γ<sub>m²</sub> were derived and checked by '
+        'Claude Fable 5.1. The terms of γ<sub>m²</sub> and γ<sub>h</sub> were derived and checked by '
         'Claude Opus 5.6. The full calculation of υ, the S of '
         '<a href="https://arxiv.org/abs/2402.17817">arXiv:2402.17817</a>, with its marked '
         'pole tables, was performed by Claude Fable 5.1 and GPT-6 Astra. '

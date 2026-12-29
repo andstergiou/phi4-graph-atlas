@@ -1,7 +1,7 @@
 # φ⁴ Graph Atlas
 
 An interactive atlas of the tensor structures of the multiscalar φ⁴ beta function
-β<sub>ijkl</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub>, the mass anomalous dimension (γ<sub>m²</sub>)<sub>ij,kl</sub> and the antisymmetric υ<sub>ij</sub> of the
+β<sub>ijkl</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub>, the mass anomalous dimension (γ<sub>m²</sub>)<sub>ij,kl</sub>, the anomalous dimensions (γ<sub>h</sub>)<sub>ijk,lmn</sub> of the cubic operators and the antisymmetric υ<sub>ij</sub> of the
 gradient-flow vector field, through seven loops, in minimal subtraction (MS-bar).
 
 **→ [andstergiou.github.io/phi4-graph-atlas](https://andstergiou.github.io/phi4-graph-atlas/)**
@@ -24,6 +24,7 @@ graph and comes with
   under permuting its external indices,
 - whether the graph is primitive,
 - for the 4004 four-point structures with two legs on one vertex, the terms they give in the mass anomalous dimension γ<sub>m²</sub>,
+- for every four-point structure, the terms it gives in the anomalous dimensions γ<sub>h</sub> of the cubic operators,
 - for the 163 asymmetric 1PI propagator structures at five to seven loops, which carry υ, its marked pole tables,
 - for every β and υ coefficient, the gradient-flow conditions it enters,
 - a TikZ export of the drawing exactly as it appears on screen.
@@ -135,6 +136,20 @@ The details pane gives the tensor of each term and two O(N) values, one for m²<
 
 At every loop order the singlet contributions add up to Schnetz's γ<sub>m</sub>, for general N. That γ<sub>m</sub> is defined with the opposite sign. Through six loops each coefficient agrees with [arXiv:2102.12832](https://arxiv.org/abs/2102.12832), which uses the same method, and the traceless contributions add up to the result of [arXiv:1908.07502](https://arxiv.org/abs/1908.07502). The Z-poles of m² satisfy the RG pole equations through seven loops. From five loops on these equations contain the antisymmetric poles of the field anomalous dimension, as those for Z<sub>λ</sub> do.
 
+## The cubic operators
+
+The dummy-field method also gives the anomalous dimensions of the cubic operators φ<sub>i</sub>φ<sub>j</sub>φ<sub>k</sub>. Their coupling h<sub>ijk</sub>φ<sub>i</sub>φ<sub>j</sub>φ<sub>k</sub>/3!, with h<sub>0</sub> = μ<sup>ε/2</sup>(h + Z-poles), runs with μ dh<sub>ijk</sub>/dμ = −(ε/2)h<sub>ijk</sub> + (γ<sub>h</sub>)<sub>ijk,lmn</sub> h<sub>lmn</sub>. Now the only coupling of σ is λ<sub>ijkσ</sub> = h<sub>ijk</sub>, and β<sub>ijkσ</sub> gives the running of h<sub>ijk</sub>. In a term of β<sub>ijkl</sub> the leg l goes away. Its vertex becomes h<sub>abc</sub>, and nothing else changes.
+
+A cubic term therefore also has the coefficient β of its structure, and Z<sub>λ</sub> in the Z-poles of h. V1.1 gives λ<sub>ikab</sub>h<sub>jab</sub> + 2 permutations with β = 1. A leg that carries a self-energy gives no term. Such a graph only mixes the kinetic terms of φ and σ, and σ is constant.
+
+Every four-point structure gives at least one term, so **β only** lists them all. Legs that give the same tensor, up to a permutation of i, j and k, make one term. There are 15138 terms, and no two are the same: 1, 4, 15, 69, 349, 2010 and 12690 at L = 1…7. The 11555 terms with β ≠ 0 make up γ<sub>h</sub>: 1, 3, 10, 46, 242, 1477 and 9776.
+
+The details pane gives the tensor of each term and its O(N) value for a symmetric traceless h<sub>abc</sub>. At L loops the term contributes coefficient × orbit × value / 3<sup>L</sup>. This orbit is the number of distinct tensors under permutations of i, j and k. V1.1 gives 1 × 3 × 2/3 = 2. The other O(N) operator is φ²φ<sub>i</sub>. Its value, averaged over the orbit, is a third of the O(N) value of the structure, so it is not listed. Hovering a term shows its graph, with h at the orange square and one leg fewer.
+
+At a fixed point the cubic operators have the dimensions 3(1 − ε/2) + γ, with γ the eigenvalues of γ<sub>h</sub>. The operators λ<sub>ijkl</sub>φ<sub>j</sub>φ<sub>k</sub>φ<sub>l</sub> are special. The equation of motion makes them redundant, so γ<sub>h</sub> gives them the dimension d − Δ<sub>φ</sub>. As local operators they are proportional to ∂²φ<sub>i</sub> and have the dimension Δ<sub>φ</sub> + 2. No other cubic operator is affected.
+
+Through six loops the terms and their coefficients agree, graph by graph, with [arXiv:2102.12832](https://arxiv.org/abs/2102.12832), and the traceless contributions add up to the result of [arXiv:2208.04612](https://arxiv.org/abs/2208.04612) for charge Q = 3. At every loop order the φ²φ<sub>i</sub> contributions add up to β/λ − γ<sub>φ</sub> with Schnetz's β and γ<sub>φ</sub>, for general N. For traceless h the Z-poles satisfy the RG pole equations through seven loops.
+
 ## The antisymmetric υ
 
 The 163 asymmetric 1PI propagator structures at five, six and seven loops (4, 19 and 140) also carry υ<sup>(L)</sup><sub>m</sub>. This is their coefficient in the antisymmetric υ<sub>ij</sub> of the gradient-flow vector field B<sub>ijkl</sub> = β<sub>ijkl</sub> − (υ<sub>im</sub>λ<sub>mjkl</sub> + permutations). The 25 asymmetric chains carry none, so **γ<sub>φ</sub> only** → **asymmetric** with **non-factorisable only** lists exactly these 163.
@@ -186,7 +201,7 @@ The page filters the conditions by loop order, by the ansatz and dimension that 
 
 ## The data
 
-The whole set is in [`phi4_atlas.json`](phi4_atlas.json) — 10.6 MB, 1.0 MB gzipped —
+The whole set is in [`phi4_atlas.json`](phi4_atlas.json) — 13.0 MB, 1.2 MB gzipped —
 served next to the page, so it can be fetched directly:
 
 ```
@@ -202,10 +217,13 @@ It holds all loop orders in one document:
 | `structures` | one record each: `id`, `L`, `kind`, `num`, `edges`, `ext`, `stab`, `orbit`, `aut`, `prim`, `On`, `tensor`, `graph`, `onepi`, `vr`, `fac`, `sym`, `comp` |
 | `beta`, `beta_z`, `Z_lambda` | four-point expressions, keyed by structure id |
 | `mass_terms` | the terms of γ<sub>m²</sub>, a list for each four-point structure that gives any, keyed by structure id |
+| `cubic_terms` | the terms of γ<sub>h</sub>, a list for each four-point structure, keyed by structure id |
 | `Zphi_minus_half`, `gamma_phi`, `gamma_phi_On` | two-point expressions, keyed by structure id (`gamma_phi_On`: both orientations at O(N)) |
 | `upsilon`, `upsilon_z`, `upsilon_poles` | υ<sup>(L)</sup><sub>m</sub> in the f-alphabet and in zeta notation, and its marked pole tables, keyed by structure id |
 
 Each term in `mass_terms` has `vertex` (the registry vertex that becomes m²), `ext` (the two external vertices that stay, leg i first), `tensor` (with `M^{ab}` for m²<sub>ab</sub>), `orbit` (2 if it comes with i ↔ j, else 1), `On` (singlet) and `On_traceless`. Its coefficient is `beta` of the same id.
+
+A term in `cubic_terms` has the same fields without `On`. Here `vertex` becomes h, `ext` holds the three external vertices that stay, `tensor` has `H^{abc}` for h<sub>abc</sub>, and `orbit` is 1, 2, 3 or 6. Its coefficient is `beta` of the same id as well.
 
 Each entry of `upsilon_poles` has `index` (the m of υ<sup>(L)</sup><sub>m</sub>), `labels` (registry vertex → number in the table), `orders` (the pole orders, highest first) and `rows`. A row `[a, v, z^[orders[0]], …, z^[1]]` holds the coefficients of Z<sub>a,v</sub> in zeta notation.
 
@@ -239,6 +257,10 @@ print(sympy.sympify(d['gamma_phi_On']['4583']))
 v22 = next(s for s in d['structures'] if s['num'] == 'V2.2')
 for t in d['mass_terms'][str(v22['id'])]:
     print(t['tensor'], '|', t['On'])        # L^{iabc} L^{jabd} M^{cd} | 3*n + 6
+for t in d['cubic_terms'][str(v22['id'])]:
+    print(t['tensor'], '|', t['On_traceless'])
+# L^{iabc} H^{abd} L^{jkcd} | 4
+# L^{iabc} L^{kabd} H^{jcd} | n + 6
 s53 = next(s for s in d['structures'] if s['num'] == 'S5.3')
 print(d['upsilon'][str(s53['id'])])         # 259/4608, which is upsilon^(5)_2
 g = json.load(open('phi4_gradient.json'))
@@ -294,7 +316,7 @@ here were not copied from the package: they were extracted by **Claude Fable 5.1
 with an independent Python implementation of the forest formula, and checked against
 Schnetz's published O(N)-symmetric results. The integrals behind β and γ were not recomputed by AI.
 
-The terms of the mass anomalous dimension were derived and checked by **Claude Opus 5.6**.
+The terms of the mass anomalous dimension and of the cubic operators were derived and checked by **Claude Opus 5.6**.
 
 The full calculation of υ, with its marked pole tables, was performed by **Claude Fable 5.1** and **GPT-6 Astra**.
 
@@ -323,7 +345,7 @@ is otherwise self-contained — all data is inlined as JSON — and loads only
 [d3](https://d3js.org/) 7.9.0 from cdnjs (ISC licence) and two families from Google
 Fonts.
 
-It is about 6.8 MB uncompressed, 1.0 MB over the wire.
+It is about 7.4 MB uncompressed, 1.1 MB over the wire.
 
 The conditions page is built the same way, with the conditions inlined: 7.2 MB uncompressed, 1.8 MB over the wire. The atlas page fetches [`phi4_gradient.json`](phi4_gradient.json) only when it first shows a coefficient's conditions.
 

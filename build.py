@@ -102,12 +102,12 @@ NOTE = (
     'upsilon is given for the 163 asymmetric 1PI propagator structures at five to '
     'seven loops.  It is the coefficient of the structure in the antisymmetric '
     'upsilon_ij of the gradient-flow vector field, B_ijkl = beta_ijkl - '
-    '(upsilon_im lambda_mjkl + perms), which is the S of arXiv:2402.17817: '
+    '(upsilon_im lambda_mjkl + perms), which is the S of https://arxiv.org/abs/2402.17817: '
     'upsilon_ij = upsilon (G_ji - G_ij) + ..., with G_ij the tensor of the '
     'structure and leg i (the first entry of ext) on the end that the calculation '
     'calls i.  upsilon is in the f-alphabet and upsilon_z in zeta notation '
     '(z3 = zeta(3), z4 = zeta(4), ...).  upsilon_poles holds the marked pole '
-    'tables.  index is m in upsilon^(L)_m, the s^(L)_m of arXiv:2402.17817.  '
+    'tables.  index is m in upsilon^(L)_m, the s^(L)_m of https://arxiv.org/abs/2402.17817.  '
     'labels maps the registry vertices to the vertex numbers of the table: 1 is '
     'the end of leg j and the largest number the end of leg i.  Each row '
     '[a, v, z^[orders[0]], ..., z^[1]] gives, in zeta notation, the counterterm '
@@ -119,7 +119,7 @@ NOTE = (
 UPSILON = {'value': 'upsilon', 'value_z': 'upsilon_z'}
 UPSILON_POLES = ('index', 'labels', 'orders', 'rows')
 UPSILON_CREDIT = ('The full calculation of upsilon (the S of W. H. Pannell and A. Stergiou, '
-                  'Phys. Lett. B 853 (2024) 138701, arXiv:2402.17817) at five to seven loops, '
+                  'Phys. Lett. B 853 (2024) 138701, https://arxiv.org/abs/2402.17817) at five to seven loops, '
                   'with its marked pole tables, was performed by Claude Fable 5.1 and GPT-6 Astra.')
 
 
@@ -143,7 +143,7 @@ def export(data, out):
             'graph_ordering_and_input_data':
                 "O. Schnetz, HyperlogProcedures 0.8, "
                 "https://github.com/oliverschnetz/HyperlogProcedures; "
-                "seven-loop calculation: arXiv:2212.03663",
+                "seven-loop calculation: https://arxiv.org/abs/2212.03663",
             'extraction':
                 'Structures and their beta and gamma coefficients extracted from '
                 'HyperlogProcedures and recomputed by tensorial minimal subtraction '

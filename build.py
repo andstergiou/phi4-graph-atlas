@@ -46,15 +46,15 @@ CSS = (CONV_RULE +
 TABS = '<div class="tabs" id="tabs" role="tablist"></div>'
 
 # Page field -> key of the expression map in the export.
-FOUR_POINT = {'beta': 'beta', 'beta_z': 'beta_z', 'Z': 'Z_lambda'}
+FOUR_POINT = {'beta': 'beta', 'beta_z': 'beta_z', 'Z': 'Z_lambda', 'mass': 'mass_terms'}
 TWO_POINT = {'u': 'Zphi_minus_half', 'gamma': 'gamma_phi', 'gammaOn': 'gamma_phi_On'}
 META = ('id', 'L', 'kind', 'num', 'seq', 'edges', 'ext', 'stab',
         'orbit', 'aut', 'prim', 'On', 'tensor', 'graph', 'onepi', 'vr', 'fac', 'sym',
         'comp')
 
 NOTE = (
-    'Tensorial MS renormalisation of the multiscalar phi^4 beta function and '
-    'anomalous dimension, per structure, at 1 to 7 loops, with the antisymmetric '
+    'Tensorial MS renormalisation of the multiscalar phi^4 beta function, '
+    'anomalous dimension and mass anomalous dimension, per structure, at 1 to 7 loops, with the antisymmetric '
     'upsilon of the gradient-flow vector field at 5 to 7 loops.  Every value is in '
     'minimal subtraction (MS-bar).  beta, Z_lambda, '
     'gamma_phi and Zphi_minus_half are all in the O-normalisation: coefficients '
@@ -99,6 +99,16 @@ NOTE = (
     'pole.  For a propagator a subgraph whose contraction leaves a scaleless '
     'graph does not count, so the lowest-order propagator structure is '
     'primitive and no other is.  '
+    'mass_terms holds the terms of the mass anomalous dimension gamma_m2, defined by '
+    'm2_0 = m2 + poles and mu dm2_ij/dmu = (gamma_m2)_ij,kl m2_kl.  The dummy-field method '
+    'reads them off beta: where the legs k and l share a vertex, that vertex becomes m2_ab.  '
+    'A term keeps the coefficients of its structure, beta in gamma_m2 and Z_lambda in the '
+    'poles, so they are not repeated there.  vertex is the vertex that becomes m2, and ext the two '
+    'external vertices that stay, leg i first.  In tensor, M is m2.  orbit is 1 if the tensor '
+    'is symmetric under exchanging i and j, else 2, and the coefficient multiplies the sum '
+    'over the orbit.  On is the O(n) value of one term for m2_ab proportional to delta_ab, '
+    'and On_traceless that for a symmetric traceless m2_ab.  A term at L loops contributes '
+    'coefficient*orbit*On/3^L.  '
     'upsilon is given for the 163 asymmetric 1PI propagator structures at five to '
     'seven loops.  It is the coefficient of the structure in the antisymmetric '
     'upsilon_ij of the gradient-flow vector field, B_ijkl = beta_ijkl - '
@@ -114,6 +124,9 @@ NOTE = (
     'Z_av = sum_r z^[r]_av / epsilon^r of the graph with momentum entering at '
     'the end a and leaving at the marked vertex v.  upsilon is half the sum over '
     'v of z^[1]_1v - z^[1]_tv, with t the end of leg i.')
+
+MASS_CREDIT = ('The terms of the mass anomalous dimension were derived from beta by the dummy-field method '
+               'and checked by Claude Opus 5.6.')
 
 # The page's record of upsilon -> the keys of the export.
 UPSILON = {'value': 'upsilon', 'value_z': 'upsilon_z'}
@@ -148,6 +161,7 @@ def export(data, out):
                 'Structures and their beta and gamma coefficients extracted from '
                 'HyperlogProcedures and recomputed by tensorial minimal subtraction '
                 'with Claude Fable 5.1.  All values are in minimal subtraction (MS-bar).',
+            'mass_terms': MASS_CREDIT,
             'upsilon_calculation': UPSILON_CREDIT,
             'licence': 'CC BY 4.0',
         },
@@ -157,6 +171,7 @@ def export(data, out):
             'four_point': sum(1 for e in data if e['kind'] == '4'),
             'two_point': sum(1 for e in data if e['kind'] == '2'),
             'by_loop': {str(k): by_loop[k] for k in sorted(by_loop)},
+            'mass_terms': sum(len(e.get('mass', ())) for e in data),
             'upsilon': sum(1 for e in data if 'ups' in e),
         },
         'structures': [{k: e[k] for k in META if k in e} for e in data],
@@ -252,7 +267,8 @@ def credit(n_structures, mb):
         "O. Schnetz's <a href=\"https://github.com/oliverschnetz/HyperlogProcedures\">"
         'HyperlogProcedures</a> 0.8; the structures and their β and γ coefficients '
         'were extracted and recomputed by tensorial minimal subtraction (MS-bar) with '
-        'Claude Fable 5.1. The full calculation of υ, the S of '
+        'Claude Fable 5.1. The terms of γ<sub>m²</sub> were derived and checked by '
+        'Claude Opus 5.6. The full calculation of υ, the S of '
         '<a href="https://arxiv.org/abs/2402.17817">arXiv:2402.17817</a>, with its marked '
         'pole tables, was performed by Claude Fable 5.1 and GPT-6 Astra. '
         f'The full set of {n_structures} structures is available as '

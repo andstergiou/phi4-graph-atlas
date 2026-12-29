@@ -1,7 +1,7 @@
 # φ⁴ Graph Atlas
 
 An interactive atlas of the tensor structures of the multiscalar φ⁴ beta function
-β<sub>ijkl</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub> and the antisymmetric υ<sub>ij</sub> of the
+β<sub>ijkl</sub>, the anomalous dimension (γ<sub>φ</sub>)<sub>ij</sub>, the mass anomalous dimension (γ<sub>m²</sub>)<sub>ij,kl</sub> and the antisymmetric υ<sub>ij</sub> of the
 gradient-flow vector field, through seven loops, in minimal subtraction (MS-bar).
 
 **→ [andstergiou.github.io/phi4-graph-atlas](https://andstergiou.github.io/phi4-graph-atlas/)**
@@ -23,6 +23,7 @@ graph and comes with
 - the symmetry factor S = 1/|Aut|, and |stab| and orbit, which say how the tensor behaves
   under permuting its external indices,
 - whether the graph is primitive,
+- for the 4004 four-point structures with two legs on one vertex, the terms they give in the mass anomalous dimension γ<sub>m²</sub>,
 - for the 163 asymmetric 1PI propagator structures at five to seven loops, which carry υ, its marked pole tables,
 - for every β and υ coefficient, the gradient-flow conditions it enters,
 - a TikZ export of the drawing exactly as it appears on screen.
@@ -88,14 +89,14 @@ For V1.1 that is 1 × 3 × (N + 8)/9 = (N + 8)/3. Summed over the structures at 
 gives the O(N) β and γ<sub>φ</sub> — for instance −(3N + 14)/3 and (N + 2)/36 at two loops.
 `gamma_phi_On` in the export is already this contribution for each propagator structure.
 
-**β only** and **γ only** restrict the list to the structures contributing to the beta
-function or to the anomalous dimension; **all** puts them back. The page opens on the
+**β only**, **γ<sub>φ</sub> only** and **γ<sub>m²</sub> only** restrict the list to the structures contributing to the beta
+function, to the anomalous dimension or to the mass anomalous dimension; **all** puts them back. The page opens on the
 one-loop beta structure, V1.1.
 
 Every anomalous-dimension structure is marked **symmetric** or **asymmetric**, according to
-whether its graph is unchanged under exchanging the two external legs. Under **γ only** a
+whether its graph is unchanged under exchanging the two external legs. Under **γ<sub>φ</sub> only** a
 second row branches from it, arrows fanning out to all · symmetric · asymmetric; it opens on
-all each time γ only is chosen. Of the 305 propagator structures 117 are symmetric and 188 asymmetric; asymmetric
+all each time γ<sub>φ</sub> only is chosen. Of the 305 propagator structures 117 are symmetric and 188 asymmetric; asymmetric
 ones first appear at five loops (5 of 12), and at seven loops they outnumber the symmetric
 160 to 70. The registry is unoriented, so an asymmetric graph appears once and stands for
 both orientations. The 163 that carry υ are oriented as in its calculation (see below).
@@ -120,9 +121,23 @@ factor 1/(16π²) absorbed into λ, so the one-loop β is λ<sub>ijmn</sub>λ<su
 2 permutations with coefficient 1 and (γ<sub>φ</sub>)<sub>ij</sub> = (1/12) λ<sub>iklm</sub>λ<sub>jklm</sub>
 at two loops.
 
+## The mass anomalous dimension
+
+The four-point structures also give the mass anomalous dimension γ<sub>m²</sub>, defined by m²<sub>0</sub> = m² + Z-poles and μ dm²<sub>ij</sub>/dμ = (γ<sub>m²</sub>)<sub>ij,kl</sub> m²<sub>kl</sub>. It follows from β by the [dummy-field method](https://arxiv.org/abs/hep-ph/9311340). Add a field σ whose only coupling is λ<sub>ijσσ</sub> ∝ m²<sub>ij</sub>, and work to first order in it. For constant σ this coupling is a mass term, so β<sub>ijσσ</sub> gives the running of m²<sub>ij</sub>. A term of β<sub>ijkl</sub> survives k = l = σ only if its legs k and l sit on one vertex. That vertex becomes m²<sub>ab</sub>, and nothing else changes.
+
+A mass term therefore has the coefficient β of its structure, and Z<sub>λ</sub> in the Z-poles of m². The atlas does not repeat these coefficients. V1.1 gives λ<sub>ijab</sub>m²<sub>ab</sub> with β = 1, and V2.2 gives λ<sub>iabc</sub>λ<sub>jabd</sub>m²<sub>cd</sub> with β = −1.
+
+**γ<sub>m²</sub> only** lists the 4004 structures that give a mass term: 1, 3, 8, 30, 123, 595 and 3244 at L = 1…7. In 306 of them two different vertices can become m², and each gives its own term. V4.10 is the first. This makes 4310 terms, and no two are the same. The other 1808 four-point structures have their legs on four different vertices and give none. Every primitive four-point graph except V1.1 is among them.
+
+The terms with β ≠ 0 make up γ<sub>m²</sub>. There are 2970 of them: 1, 2, 5, 19, 82, 427 and 2434 at L = 1…7. The rest enter only the Z-poles of m². With **non-factorisable only** the list keeps exactly the 2810 structures that contribute to γ<sub>m²</sub>.
+
+The details pane gives the tensor of each term and two O(N) values, one for m²<sub>ab</sub> ∝ δ<sub>ab</sub> (singlet) and one for a symmetric traceless m²<sub>ab</sub>. Both are the values of a single term. At L loops the term contributes coefficient × value / 3<sup>L</sup>, or twice that if it comes with (i ↔ j). V1.1 gives (N + 2)/3 and 2/3. Hovering a term shows its graph: an orange square marks m², and two legs of that vertex disappear. Clicking the term keeps the graph, and the TikZ export then draws it.
+
+At every loop order the singlet contributions add up to Schnetz's γ<sub>m</sub>, for general N. That γ<sub>m</sub> is defined with the opposite sign. Through six loops each coefficient agrees with [arXiv:2102.12832](https://arxiv.org/abs/2102.12832), which uses the same method, and the traceless contributions add up to the result of [arXiv:1908.07502](https://arxiv.org/abs/1908.07502). The Z-poles of m² satisfy the RG pole equations through seven loops. From five loops on these equations contain the antisymmetric poles of the field anomalous dimension, as those for Z<sub>λ</sub> do.
+
 ## The antisymmetric υ
 
-The 163 asymmetric 1PI propagator structures at five, six and seven loops (4, 19 and 140) also carry υ<sup>(L)</sup><sub>m</sub>. This is their coefficient in the antisymmetric υ<sub>ij</sub> of the gradient-flow vector field B<sub>ijkl</sub> = β<sub>ijkl</sub> − (υ<sub>im</sub>λ<sub>mjkl</sub> + permutations). The 25 asymmetric chains carry none, so **γ only** → **asymmetric** with **non-factorisable only** lists exactly these 163.
+The 163 asymmetric 1PI propagator structures at five, six and seven loops (4, 19 and 140) also carry υ<sup>(L)</sup><sub>m</sub>. This is their coefficient in the antisymmetric υ<sub>ij</sub> of the gradient-flow vector field B<sub>ijkl</sub> = β<sub>ijkl</sub> − (υ<sub>im</sub>λ<sub>mjkl</sub> + permutations). The 25 asymmetric chains carry none, so **γ<sub>φ</sub> only** → **asymmetric** with **non-factorisable only** lists exactly these 163.
 
 The atlas writes υ for the quantity that [arXiv:2402.17817](https://arxiv.org/abs/2402.17817) calls S, because S already names the symmetry factor and the propagator structures here. Its υ<sup>(L)</sup><sub>m</sub> is the s<sup>(L)</sup><sub>m</sub> of that paper, with the same numbering, normalisation and sign.
 
@@ -171,7 +186,7 @@ The page filters the conditions by loop order, by the ansatz and dimension that 
 
 ## The data
 
-The whole set is in [`phi4_atlas.json`](phi4_atlas.json) — 9.4 MB, 0.9 MB gzipped —
+The whole set is in [`phi4_atlas.json`](phi4_atlas.json) — 10.6 MB, 1.0 MB gzipped —
 served next to the page, so it can be fetched directly:
 
 ```
@@ -186,8 +201,11 @@ It holds all loop orders in one document:
 | `loops`, `counts` | 1…7, and the structure counts per loop order |
 | `structures` | one record each: `id`, `L`, `kind`, `num`, `edges`, `ext`, `stab`, `orbit`, `aut`, `prim`, `On`, `tensor`, `graph`, `onepi`, `vr`, `fac`, `sym`, `comp` |
 | `beta`, `beta_z`, `Z_lambda` | four-point expressions, keyed by structure id |
+| `mass_terms` | the terms of γ<sub>m²</sub>, a list for each four-point structure that gives any, keyed by structure id |
 | `Zphi_minus_half`, `gamma_phi`, `gamma_phi_On` | two-point expressions, keyed by structure id (`gamma_phi_On`: both orientations at O(N)) |
 | `upsilon`, `upsilon_z`, `upsilon_poles` | υ<sup>(L)</sup><sub>m</sub> in the f-alphabet and in zeta notation, and its marked pole tables, keyed by structure id |
+
+Each term in `mass_terms` has `vertex` (the registry vertex that becomes m²), `ext` (the two external vertices that stay, leg i first), `tensor` (with `M^{ab}` for m²<sub>ab</sub>), `orbit` (2 if it comes with i ↔ j, else 1), `On` (singlet) and `On_traceless`. Its coefficient is `beta` of the same id.
 
 Each entry of `upsilon_poles` has `index` (the m of υ<sup>(L)</sup><sub>m</sub>), `labels` (registry vertex → number in the table), `orders` (the pole orders, highest first) and `rows`. A row `[a, v, z^[orders[0]], …, z^[1]]` holds the coefficients of Z<sub>a,v</sub> in zeta notation.
 
@@ -218,6 +236,9 @@ d = json.load(open('phi4_atlas.json'))
 v71 = next(s for s in d['structures'] if s['num'] == 'V7.1')
 print(d['beta'][str(v71['id'])])            # f_3/960 - 197/2048 - pi**4/14400
 print(sympy.sympify(d['gamma_phi_On']['4583']))
+v22 = next(s for s in d['structures'] if s['num'] == 'V2.2')
+for t in d['mass_terms'][str(v22['id'])]:
+    print(t['tensor'], '|', t['On'])        # L^{iabc} L^{jabd} M^{cd} | 3*n + 6
 s53 = next(s for s in d['structures'] if s['num'] == 'S5.3')
 print(d['upsilon'][str(s53['id'])])         # 259/4608, which is upsilon^(5)_2
 g = json.load(open('phi4_gradient.json'))
@@ -273,6 +294,8 @@ here were not copied from the package: they were extracted by **Claude Fable 5.1
 with an independent Python implementation of the forest formula, and checked against
 Schnetz's published O(N)-symmetric results. The integrals behind β and γ were not recomputed by AI.
 
+The terms of the mass anomalous dimension were derived and checked by **Claude Opus 5.6**.
+
 The full calculation of υ, with its marked pole tables, was performed by **Claude Fable 5.1** and **GPT-6 Astra**.
 
 The gradient-flow conditions were derived and checked by **Claude Opus 5.5**, with an independent order-by-order solution of the gradient equation. Through six loops they reproduce [arXiv:2402.17817](https://arxiv.org/abs/2402.17817).
@@ -300,7 +323,7 @@ is otherwise self-contained — all data is inlined as JSON — and loads only
 [d3](https://d3js.org/) 7.9.0 from cdnjs (ISC licence) and two families from Google
 Fonts.
 
-It is about 5.9 MB uncompressed, 0.9 MB over the wire.
+It is about 6.8 MB uncompressed, 1.0 MB over the wire.
 
 The conditions page is built the same way, with the conditions inlined: 7.2 MB uncompressed, 1.8 MB over the wire. The atlas page fetches [`phi4_gradient.json`](phi4_gradient.json) only when it first shows a coefficient's conditions.
 

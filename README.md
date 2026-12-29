@@ -163,7 +163,7 @@ Each ansatz needs every condition of the ones above it, and d = 4 − ε needs e
 
 Each condition is marked with the weakest ansatz that already needs it, and with whether only d = 4 − ε needs it. At four loops all four conditions are needed already for any T<sub>IJ</sub>. Going from any T<sub>IJ</sub> to the quasi-gradient form adds 0, 5, 49 and 391 conditions at four to seven loops, and going on to a symmetric metric adds 0, 4, 32 and 191. The page can show either all the conditions an ansatz needs or only those new at its level.
 
-Through six loops the conditions agree with those of arXiv:2402.17817, up to multiples of lower-loop conditions. In d = 4 − ε there are 41 at six loops rather than the 32 published, and the 32 lie among them. At seven loops d = 4 − ε adds 266, 230 and 176 conditions for the gradient, quasi-gradient and general metrics. These are the d = 4 counts at six, five and four loops added up.
+Through six loops the conditions agree with those of [arXiv:2402.17817](https://arxiv.org/abs/2402.17817), up to multiples of lower-loop conditions. In d = 4 − ε there are 41 at six loops rather than the 32 published, and the 32 lie among them. At seven loops d = 4 − ε adds 266, 230 and 176 conditions for the gradient, quasi-gradient and general metrics. These are the d = 4 counts at six, five and four loops added up.
 
 Every condition holds for the MS-bar β and υ of the atlas. Without υ they fail from six loops on: β alone is not gradient. Six conditions at seven loops contain no seven-loop coefficient, G7.895 to G7.899 and G7.1290. Four of them constrain υ<sup>(5)</sup> and υ<sup>(6)</sup>, and two relate β coefficients up to six loops. All six hold in MS-bar.
 
@@ -275,7 +275,7 @@ Schnetz's published O(N)-symmetric results. The integrals behind β and γ were 
 
 The full calculation of υ, with its marked pole tables, was performed by **Claude Fable 5.1** and **GPT-6 Astra**.
 
-The gradient-flow conditions were derived and checked by **Claude Opus 5.5**, with an independent order-by-order solution of the gradient equation. Through six loops they reproduce arXiv:2402.17817.
+The gradient-flow conditions were derived and checked by **Claude Opus 5.5**, with an independent order-by-order solution of the gradient equation. Through six loops they reproduce [arXiv:2402.17817](https://arxiv.org/abs/2402.17817).
 
 If you use this atlas, please cite Schnetz's work alongside it, and for υ and the gradient-flow conditions the paper that defines them:
 

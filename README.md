@@ -25,6 +25,7 @@ graph and comes with
 - whether the graph is primitive,
 - for the 4004 four-point structures with two legs on one vertex, the terms they give in the mass anomalous dimension γ<sub>m²</sub>,
 - for every four-point structure, the terms it gives in the anomalous dimensions γ<sub>h</sub> of the cubic operators,
+- for 5268 four-point structures, the terms of order h² they give in the running of m², with h a cubic coupling,
 - for the 163 asymmetric 1PI propagator structures at five to seven loops, which carry υ, its marked pole tables,
 - for every β and υ coefficient, the gradient-flow conditions it enters,
 - a TikZ export of the drawing exactly as it appears on screen.
@@ -124,7 +125,7 @@ at two loops.
 
 ## The mass anomalous dimension
 
-The four-point structures also give the mass anomalous dimension γ<sub>m²</sub>, defined by m²<sub>0</sub> = m² + Z-poles and μ dm²<sub>ij</sub>/dμ = (γ<sub>m²</sub>)<sub>ij,kl</sub> m²<sub>kl</sub>. It follows from β by the [dummy-field method](https://arxiv.org/abs/hep-ph/9311340). Add a field σ whose only coupling is λ<sub>ijσσ</sub> ∝ m²<sub>ij</sub>, and work to first order in it. For constant σ this coupling is a mass term, so β<sub>ijσσ</sub> gives the running of m²<sub>ij</sub>. A term of β<sub>ijkl</sub> survives k = l = σ only if its legs k and l sit on one vertex. That vertex becomes m²<sub>ab</sub>, and nothing else changes.
+The four-point structures also give the mass anomalous dimension γ<sub>m²</sub>, defined by m²<sub>0</sub> = m² + Z-poles and μ dm²<sub>ij</sub>/dμ = (γ<sub>m²</sub>)<sub>ij,kl</sub> m²<sub>kl</sub>. A cubic coupling adds further terms, given [below](#the-mass-from-cubic-couplings). γ<sub>m²</sub> follows from β by the [dummy-field method](https://arxiv.org/abs/hep-ph/9311340). Add a field σ whose only coupling is λ<sub>ijσσ</sub> ∝ m²<sub>ij</sub>, and work to first order in it. For constant σ this coupling is a mass term, so β<sub>ijσσ</sub> gives the running of m²<sub>ij</sub>. A term of β<sub>ijkl</sub> survives k = l = σ only if its legs k and l sit on one vertex. That vertex becomes m²<sub>ab</sub>, and nothing else changes.
 
 A mass term therefore has the coefficient β of its structure, and Z<sub>λ</sub> in the Z-poles of m². The atlas does not repeat these coefficients. V1.1 gives λ<sub>ijab</sub>m²<sub>ab</sub> with β = 1, and V2.2 gives λ<sub>iabc</sub>λ<sub>jabd</sub>m²<sub>cd</sub> with β = −1.
 
@@ -149,6 +150,18 @@ The details pane gives the tensor of each term and its O(N) value for a symmetri
 At a fixed point the cubic operators have the dimensions 3(1 − ε/2) + γ, with γ the eigenvalues of γ<sub>h</sub>. The operators λ<sub>ijkl</sub>φ<sub>j</sub>φ<sub>k</sub>φ<sub>l</sub> are special. The equation of motion makes them redundant, so γ<sub>h</sub> gives them the dimension d − Δ<sub>φ</sub>. As local operators they are proportional to ∂²φ<sub>i</sub> and have the dimension Δ<sub>φ</sub> + 2. No other cubic operator is affected.
 
 Through six loops the terms and their coefficients agree, graph by graph, with [arXiv:2102.12832](https://arxiv.org/abs/2102.12832), and the traceless contributions add up to the result of [arXiv:2208.04612](https://arxiv.org/abs/2208.04612) for charge Q = 3. At every loop order the φ²φ<sub>i</sub> contributions add up to β/λ − γ<sub>φ</sub> with Schnetz's β and γ<sub>φ</sub>, for general N. For traceless h the Z-poles satisfy the RG pole equations through seven loops.
+
+## The mass from cubic couplings
+
+A cubic coupling also makes m² run. With the mass term m²<sub>ij</sub>φ<sub>i</sub>φ<sub>j</sub>/2 and the coupling h<sub>ijk</sub> above, μ dm²<sub>ij</sub>/dμ contains terms of order h² besides (γ<sub>m²</sub>)<sub>ij,kl</sub> m²<sub>kl</sub>. They follow from β in the same way. Now σ has two couplings, λ<sub>ijkσ</sub> = h<sub>ijk</sub> and λ<sub>ijσσ</sub> = 2m²<sub>ij</sub>, so the running of m²<sub>ij</sub> is ½β<sub>ijσσ</sub>. Take a term of β<sub>ijkl</sub> with its legs k and l on two different vertices. Both legs go away and both vertices become h<sub>abc</sub>. Nothing else changes.
+
+Exchanging k and l gives the same term again, which cancels the ½. An h² term therefore also has the coefficient β of its structure, and Z<sub>λ</sub> in the Z-poles of m². The exception is a graph with a symmetry that exchanges the two h and keeps i and j fixed. Its term occurs only once, so it keeps the ½. V1.1 gives h<sub>iab</sub>h<sub>jab</sub> with β = 1. V2.2 has β = −1 and gives two terms, ½ h<sub>abc</sub>h<sub>abd</sub>λ<sub>ijcd</sub> and λ<sub>iabc</sub>h<sub>abd</sub>h<sub>jcd</sub> + (i ↔ j). As for the cubic operators, a leg that carries a self-energy gives no term.
+
+There are 16480 terms, and no two are the same: 1, 3, 15, 65, 362, 2106 and 13928 at L = 1…7. They come from 5268 structures, among them every V structure. In the other 544 all the legs without a self-energy sit on one vertex. The 13439 terms with β ≠ 0 enter the running of m²: 1, 2, 11, 48, 273, 1666 and 11438. The rest enter only the Z-poles of m². The factor ½ occurs in 1042 terms.
+
+The details pane gives the tensor of each term and two O(N) values, for a symmetric traceless h<sub>abc</sub>. The singlet value multiplies δ<sub>ij</sub>h<sub>abc</sub>h<sub>abc</sub>/N. The traceless value multiplies h<sub>iab</sub>h<sub>jab</sub> − δ<sub>ij</sub>h<sub>abc</sub>h<sub>abc</sub>/N. At L loops the term contributes coefficient × value / 3<sup>L−1</sup>, or twice that if it comes with (i ↔ j). The coefficient includes the ½ where there is one. V1.1 gives 1 and 1, and the two terms of V2.2 add up to −(N + 10)/6 and −5/3. A trace of h would add nothing new, because a shift of φ removes it. Hovering a term shows its graph, with h at the two orange squares and two legs fewer.
+
+Through six loops the terms and their coefficients agree, graph by graph, with [arXiv:2102.12832](https://arxiv.org/abs/2102.12832). The Z-poles of m² satisfy the RG pole equations through seven loops. A shift of φ gives a third check. It turns a pure φ⁴ theory into one with h and m², and their running is then fixed by β and γ<sub>φ</sub>. For the O(N) singlet the mass terms and the h² terms together reproduce it at every loop order, with Schnetz's β, γ<sub>φ</sub> and γ<sub>m</sub>, for general N.
 
 ## The antisymmetric υ
 
@@ -201,7 +214,7 @@ The page filters the conditions by loop order, by the ansatz and dimension that 
 
 ## The data
 
-The whole set is in [`phi4_atlas.json`](phi4_atlas.json) — 13.0 MB, 1.2 MB gzipped —
+The whole set is in [`phi4_atlas.json`](phi4_atlas.json) — 16.2 MB, 1.5 MB gzipped —
 served next to the page, so it can be fetched directly:
 
 ```
@@ -218,12 +231,15 @@ It holds all loop orders in one document:
 | `beta`, `beta_z`, `Z_lambda` | four-point expressions, keyed by structure id |
 | `mass_terms` | the terms of γ<sub>m²</sub>, a list for each four-point structure that gives any, keyed by structure id |
 | `cubic_terms` | the terms of γ<sub>h</sub>, a list for each four-point structure, keyed by structure id |
+| `h2_terms` | the terms of order h² in the running of m², a list for each four-point structure that gives any, keyed by structure id |
 | `Zphi_minus_half`, `gamma_phi`, `gamma_phi_On` | two-point expressions, keyed by structure id (`gamma_phi_On`: both orientations at O(N)) |
 | `upsilon`, `upsilon_z`, `upsilon_poles` | υ<sup>(L)</sup><sub>m</sub> in the f-alphabet and in zeta notation, and its marked pole tables, keyed by structure id |
 
 Each term in `mass_terms` has `vertex` (the registry vertex that becomes m²), `ext` (the two external vertices that stay, leg i first), `tensor` (with `M^{ab}` for m²<sub>ab</sub>), `orbit` (2 if it comes with i ↔ j, else 1), `On` (singlet) and `On_traceless`. Its coefficient is `beta` of the same id.
 
 A term in `cubic_terms` has the same fields without `On`. Here `vertex` becomes h, `ext` holds the three external vertices that stay, `tensor` has `H^{abc}` for h<sub>abc</sub>, and `orbit` is 1, 2, 3 or 6. Its coefficient is `beta` of the same id as well.
+
+A term in `h2_terms` has the fields of `mass_terms`, with two changes. `vertices` holds the two vertices that become h, in place of `vertex`, and `factor` is `1/2` or `1`. Its coefficient is `factor` times `beta` of the same id.
 
 Each entry of `upsilon_poles` has `index` (the m of υ<sup>(L)</sup><sub>m</sub>), `labels` (registry vertex → number in the table), `orders` (the pole orders, highest first) and `rows`. A row `[a, v, z^[orders[0]], …, z^[1]]` holds the coefficients of Z<sub>a,v</sub> in zeta notation.
 
@@ -261,6 +277,10 @@ for t in d['cubic_terms'][str(v22['id'])]:
     print(t['tensor'], '|', t['On_traceless'])
 # L^{iabc} H^{abd} L^{jkcd} | 4
 # L^{iabc} L^{kabd} H^{jcd} | n + 6
+for t in d['h2_terms'][str(v22['id'])]:
+    print(t['factor'], t['tensor'], '|', t['On'], '|', t['On_traceless'])
+# 1/2 H^{abc} H^{abd} L^{ijcd} | n + 2 | 2
+# 1 L^{iabc} H^{abd} H^{jcd} | 2 | 2
 s53 = next(s for s in d['structures'] if s['num'] == 'S5.3')
 print(d['upsilon'][str(s53['id'])])         # 259/4608, which is upsilon^(5)_2
 g = json.load(open('phi4_gradient.json'))
@@ -316,7 +336,7 @@ here were not copied from the package: they were extracted by **Claude Fable 5.1
 with an independent Python implementation of the forest formula, and checked against
 Schnetz's published O(N)-symmetric results. The integrals behind β and γ were not recomputed by AI.
 
-The terms of the mass anomalous dimension and of the cubic operators were derived and checked by **Claude Opus 5.6**.
+The terms of the mass anomalous dimension, of the cubic operators and of order h² in the running of m² were derived and checked by **Claude Opus 5.6**.
 
 The full calculation of υ, with its marked pole tables, was performed by **Claude Fable 5.1** and **GPT-6 Astra**.
 
@@ -345,7 +365,7 @@ is otherwise self-contained — all data is inlined as JSON — and loads only
 [d3](https://d3js.org/) 7.9.0 from cdnjs (ISC licence) and two families from Google
 Fonts.
 
-It is about 7.4 MB uncompressed, 1.1 MB over the wire.
+It is about 8.3 MB uncompressed, 1.3 MB over the wire.
 
 The conditions page is built the same way, with the conditions inlined: 7.2 MB uncompressed, 1.8 MB over the wire. The atlas page fetches [`phi4_gradient.json`](phi4_gradient.json) only when it first shows a coefficient's conditions.
 
